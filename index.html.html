@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="gu" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maruti Events | We Plan Your Dream Event — Kadi, Gujarat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Playfair Display & Noto Sans Gujarati -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Gujarati', 'sans-serif'],
+                        serif: ['Playfair Display', 'Noto Sans Gujarati', 'serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            950: '#24040a',
+                            900: '#3D0712',
+                            800: '#5B0E1D',
+                            700: '#7A1428',
+                            600: '#991B34',
+                        },
+                        gold: {
+                            200: '#FAF0CA',
+                            300: '#F3D06B',
+                            400: '#E2B842',
+                            500: '#D4AF37',
+                            600: '#AA8418',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F1E5',
+                            200: '#EDE2CC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2D060E;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.22), transparent 45%),
+                        radial-gradient(circle at bottom left, rgba(153, 27, 52, 0.45), transparent 50%),
+                        linear-gradient(135deg, #1f0308 0%, #3D0712 45%, #5B0E1D 100%);
+        }
+        .mandala-dots {
+            background-image: radial-gradient(#D4AF37 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #FAF0CA 0%, #F3D06B 45%, #D4AF37 75%, #FAF0CA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 55%, #B88D1E 100%);
+            color: #1f0308;
+            transition: all 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(212, 175, 55, 0.5);
+        }
+        .btn-maroon {
+            background: linear-gradient(135deg, #7A1428 0%, #4A0815 100%);
+            color: #FDFBF7;
+            transition: all 0.25s ease;
+        }
+        .btn-maroon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(91, 14, 29, 0.45);
+        }
+
+        /* Live Inline Editing Highlight Styles */
+        body.live-edit-active [data-editable] {
+            outline: 2px dashed #D4AF37 !important;
+            outline-offset: 4px;
+            border-radius: 6px;
+            cursor: text !important;
+            transition: background-color 0.2s ease, outline-color 0.2s ease;
+        }
+        body.live-edit-active [data-editable]:hover {
+            background-color: rgba(212, 175, 55, 0.14) !important;
+        }
+        body.live-edit-active [data-editable]:focus {
+            outline: 2px solid #F3D06B !important;
+            background-color: rgba(212, 175, 55, 0.22) !important;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #bookingSlipModal, #bookingSlipModal * { visibility: visible; }
+            #bookingSlipModal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff;
+                padding: 0;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-maroon-800 selection:text-gold-300">
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-[70] hidden transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="bg-maroon-950 border border-gold-500 text-cream-50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+            <span id="toastText" class="text-sm font-medium">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Owner Sticky Live Edit Control Toolbar (Hidden from Public Visitors) -->
+    <div id="ownerLiveToolbar" class="hidden sticky top-0 z-[60] bg-neutral-950 border-b-2 border-gold-500 text-cream-50 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 border border-gold-500/50 text-gold-300 text-xs font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-crown text-gold-400"></i>
+                    <span>OWNER MODE (Dhvanik Patel)</span>
+                </span>
+                <span id="editModeStatusBadge" class="hidden sm:inline-block text-xs text-cream-200/80">
+                    બધું કંટ્રોલ અહીંથી કરો
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Toggle Live Inline Text Typing -->
+                <button id="toggleInlineEditBtn" onclick="toggleInlineTextEditing()" class="px-3 py-1.5 rounded-xl bg-maroon-800 hover:bg-maroon-700 border border-gold-400/50 text-gold-200 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span id="toggleInlineEditLabel">Edit Any Text (Live Typing)</span>
+                </button>
+
+                <!-- Save All Live Text Changes -->
+                <button id="saveInlineTextBtn" onclick="saveAllEditableTexts()" class="hidden px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span>Save All Changes</span>
+                </button>
+
+                <!-- Open Full Dashboard Modal -->
+                <button onclick="openOwnerDashboard('bookings')" class="btn-gold px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Manage Photos, Services &amp; Bookings</span>
+                </button>
+
+                <!-- Exit Owner Mode -->
+                <button onclick="logoutOwnerMode()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-red-600/80 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Lock Owner Mode">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Lock</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header Navigation (Clean Public Customer Header) -->
+    <header class="sticky top-0 z-40 bg-neutral-950/95 backdrop-blur-md border-b border-gold-500/40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 py-2">
+                <!-- Official Black & Gold Brand Logo (Triple-click triggers Secret Owner Login) -->
+                <div id="headerLogoTrigger" onclick="handleLogoSecretTap()" class="flex items-center gap-3 cursor-pointer select-none group" title="Maruti Events">
+                    <div class="brand-logo-slot w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black border-2 border-gold-400 flex items-center justify-center shadow-md overflow-hidden group-hover:scale-105 transition shrink-0">
+                        <!-- Rendered via JS -->
+                    </div>
+                    <div>
+                        <span data-editable="brand-title" class="block font-serif text-xl sm:text-2xl font-bold tracking-wider gold-text leading-none">
+                            MARUTI EVENTS
+                        </span>
+                        <span data-editable="brand-tagline" class="block text-[10px] sm:text-[11px] font-semibold text-gold-200/85 tracking-[0.18em] uppercase mt-1">
+                            WE PLAN YOUR DREAM EVENT
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-cream-100">
+                    <a href="#services" class="hover:text-gold-300 transition">Services</a>
+                    <a href="#gallery" class="hover:text-gold-300 transition">Our Work</a>
+                    <a href="#booking" class="hover:text-gold-300 transition">Book Event</a>
+                    <a href="#contact" class="hover:text-gold-300 transition">Contact</a>
+                </nav>
+
+                <!-- Public Call & Book Now CTA Buttons -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <a id="headerCallLink" href="tel:+919723828206" class="px-3.5 py-2 rounded-xl border border-gold-400/50 bg-maroon-900/70 hover:bg-maroon-800 text-gold-200 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-phone text-gold-400"></i>
+                        <span class="hidden sm:inline" id="headerPhoneDisplay">+91 97238 28206</span>
+                        <span class="sm:hidden">Call</span>
+                    </a>
+                    <a href="#booking" class="btn-gold px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span data-editable="nav-book-btn">Book Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient relative overflow-hidden text-cream-50 py-14 sm:py-20 lg:py-24">
+        <div class="absolute inset-0 mandala-dots opacity-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-200 text-xs sm:text-sm font-medium mb-6">
+                        <i class="fa-solid fa-sparkles text-gold-400"></i>
+                        <span data-editable="hero-badge">શુભ પ્રસંગોનું ભવ્ય અને યાદગાર આયોજન • Kadi, Gujarat</span>
+                    </div>
+
+                    <h1 data-editable="hero-heading" class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5 text-cream-50">
+                        તમારા દરેક શુભ પ્રસંગને બનાવો <span class="text-gold-300">યાદગાર અને ભવ્ય</span>
+                    </h1>
+
+                    <p data-editable="hero-subtext" class="text-cream-100/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        <strong>Maruti Events</strong> દ્વારા લગ્ન મંડપ, સ્ટેજ ડેકોરેશન, સીમંત સંસ્કાર, કંકુ પગલાં, કંકોત્રી લેખન અને હલ્દી-મહેંદી સેરેમનીનું સંપૂર્ણ પ્રોફેશનલ આયોજન.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#booking" class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-base shadow-lg flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            <span data-editable="hero-cta-primary">ઓનલાઇન બુકિંગ કરો (Book Date)</span>
+                        </a>
+                        <a id="heroCallLink" href="tel:+919723828206" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl border border-gold-400/50 bg-black/50 hover:bg-maroon-800/80 text-gold-200 font-semibold text-base flex items-center justify-center gap-2.5 transition">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <span id="heroPhoneDisplay">+91 97238 28206</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 mt-10 pt-8 border-t border-gold-400/25">
+                        <div>
+                            <p data-editable="stat-1-num" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">250+</p>
+                            <p data-editable="stat-1-label" class="text-xs sm:text-sm text-cream-200/75">Successful Events</p>
+                        </div>
+                        <div>
+                            <p data-editable="stat-2-num" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">100%</p>
+                            <p data-editable="stat-2-label" class="text-xs sm:text-sm text-cream-200/75">Custom Themes</p>
+                        </div>
+                        <div>
+                            <p data-editable="stat-3-num" class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">Kadi</p>
+                            <p data-editable="stat-3-label" class="text-xs sm:text-sm text-cream-200/75">&amp; All Gujarat</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Official Black & Gold Brand Crest Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-b from-neutral-950 via-neutral-950 to-maroon-950 border-2 border-gold-500/60 rounded-3xl p-7 sm:p-9 shadow-2xl text-center relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gold-400/15 blur-2xl pointer-events-none"></div>
+                        <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-maroon-700/25 blur-2xl pointer-events-none"></div>
+
+                        <!-- Official Circular Emblem -->
+                        <div class="brand-logo-slot w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-full bg-black border-2 border-gold-400 shadow-[0_0_35px_rgba(212,175,55,0.3)] flex items-center justify-center overflow-hidden mb-5">
+                            <!-- Rendered via JS -->
+                        </div>
+
+                        <h2 data-editable="card-brand-name" class="font-serif text-2xl sm:text-3xl font-bold gold-text tracking-wider">MARUTI EVENTS</h2>
+                        <p data-editable="card-brand-sub" class="text-gold-300/90 text-xs sm:text-sm font-semibold tracking-[0.15em] uppercase mt-1">
+                            WE PLAN YOUR DREAM EVENT
+                        </p>
+
+                        <div class="my-5 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent"></div>
+
+                        <div class="space-y-2.5 text-sm text-cream-100/90">
+                            <p class="flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-user-tie text-gold-400"></i>
+                                <span>Managed by: <strong id="heroOwnerDisplay" class="text-gold-200">Dhvanik Patel</strong></span>
+                            </p>
+                            <p class="flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-location-dot text-gold-400"></i>
+                                <span id="heroCityDisplay">Kadi, Gujarat</span>
+                            </p>
+                            <p class="flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                <span id="heroWhatsappDisplay">+91 97238 28206</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Services & Packages Section -->
+    <section id="services" class="py-16 sm:py-20 bg-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span data-editable="services-pill" class="inline-block px-3.5 py-1 rounded-full bg-maroon-800/10 text-maroon-800 text-xs font-bold uppercase tracking-wider mb-3">
+                    Our Event Services
+                </span>
+                <h2 data-editable="services-heading" class="font-serif text-3xl sm:text-4xl font-bold text-maroon-900 mb-3">
+                    અમારી વિશેષ ઇવેન્ટ અને ડેકોરેશન સેવાઓ
+                </h2>
+                <p data-editable="services-subtext" class="text-maroon-800/75 text-sm sm:text-base">
+                    તમારા પ્રસંગ મુજબ સર્વિસ પસંદ કરો અને સીધું ઓનલાઇન બુકિંગ કરો.
+                </p>
+            </div>
+
+            <!-- Services Grid (Rendered via JS) -->
+            <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Recent Work / Decoration Gallery Section -->
+    <section id="gallery" class="py-16 sm:py-20 bg-cream-100 border-y border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span data-editable="gallery-pill" class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 text-maroon-900 text-xs font-bold uppercase tracking-wider mb-2">
+                    Decoration Portfolio
+                </span>
+                <h2 data-editable="gallery-heading" class="font-serif text-3xl sm:text-4xl font-bold text-maroon-900 mb-2">
+                    અમારા ડેકોરેશનની ઝલક (Our Work)
+                </h2>
+                <p data-editable="gallery-subtext" class="text-maroon-800/75 text-sm sm:text-base">
+                    લગ્ન મંડપ, સીમંત સંસ્કાર, કંકુ પગલાં અને કંકોત્રી લેખનના અમારા ખાસ ડેકોરેશન.
+                </p>
+            </div>
+
+            <!-- Gallery Grid (Rendered via JS) -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Customer Online Event Booking Section -->
+    <section id="booking" class="py-16 sm:py-24 bg-cream-50 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl border-2 border-gold-500/50 overflow-hidden">
+                <!-- Form Banner Header -->
+                <div class="hero-gradient px-6 py-8 sm:px-10 text-center text-cream-50">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-200 text-xs font-bold uppercase tracking-wider mb-2">
+                        Instant Date Reservation
+                    </span>
+                    <h2 data-editable="booking-heading" class="font-serif text-2xl sm:text-4xl font-bold gold-text mb-2">
+                        ઓનલાઇન ઇવેન્ટ બુકિંગ ફોર્મ
+                    </h2>
+                    <p data-editable="booking-subtext" class="text-cream-100/85 text-sm sm:text-base max-w-2xl mx-auto">
+                        નીચેની વિગતો ભરો — તમારી ઓફિશિયલ <strong>Maruti Events</strong> બુકિંગ સ્લિપ તરત જ બનશે અને તમે સીધી WhatsApp પર મોકલી શકશો.
+                    </p>
+                </div>
+
+                <!-- Booking Form -->
+                <form id="customerBookingForm" class="p-6 sm:p-10 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Customer Full Name -->
+                        <div>
+                            <label class="block text-sm font-bold text-maroon-900 mb-2">
+                                ગ્રાહકનું પૂરું નામ (Full Name) <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-maroon-700/60">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="custName" required placeholder="દા.ત. રાજેશભાઈ પટેલ"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Customer Phone / WhatsApp -->
+                        <div>
+                            <label class="block text-sm font-bold text-maroon-900 mb-2">
+                                મોબાઇલ / WhatsApp નંબર <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-600">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </span>
+                                <input type="tel" id="custPhone" required placeholder="દા.ત. 9876543210"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Select Event Type -->
+                        <div>
+                            <label class="block text-sm font-bold text-maroon-900 mb-2">
+                                પ્રસંગ પસંદ કરો (Select Event) <span class="text-red-600">*</span>
+                            </label>
+                            <select id="eventType" required
+                                class="w-full px-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition font-medium text-maroon-900">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Event Date -->
+                        <div>
+                            <label class="block text-sm font-bold text-maroon-900 mb-2">
+                                પ્રસંગની તારીખ (Event Date) <span class="text-red-600">*</span>
+                            </label>
+                            <input type="date" id="eventDate" required
+                                class="w-full px-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition text-maroon-900">
+                        </div>
+
+                        <!-- Venue / City (Defaulting to Kadi) -->
+                        <div>
+                            <label class="block text-sm font-bold text-maroon-900 mb-2">
+                                સ્થળ / શહેર (Venue &amp; City) <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-maroon-700/60">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </span>
+                                <input type="text" id="eventVenue" value="Kadi, Gujarat" required placeholder="દા.ત. કડી / પાર્ટી પ્લોટનું નામ"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Guest Count & Timing -->
+                        <div>
+                            <label class="block text-sm font-bold text-maroon-900 mb-2">
+                                અંદાજિત મહેમાનો / સમય (Guests &amp; Timing)
+                            </label>
+                            <input type="text" id="eventGuests" placeholder="દા.ત. 200 મહેમાન • સાંજનો પ્રસંગ"
+                                class="w-full px-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Budget / Theme / Special Notes -->
+                    <div>
+                        <label class="block text-sm font-bold text-maroon-900 mb-2">
+                            બજેટ / થીમ / ખાસ વિગતો (Budget &amp; Theme Notes)
+                        </label>
+                        <textarea id="eventNotes" rows="3" placeholder="દા.ત. ફ્લોરલ સ્ટેજ, એન્ટ્રી ગેટ, બલૂન ડેકોરેશન, વેલકમ બોર્ડ, અંદાજિત બજેટ વગેરે..."
+                            class="w-full px-4 py-3 rounded-xl border border-maroon-900/20 bg-cream-50/60 focus:bg-white focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30 outline-none transition"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <button type="submit" class="btn-maroon w-full py-4 px-6 rounded-2xl font-bold text-base sm:text-lg shadow-xl flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-file-invoice text-gold-300 text-xl"></i>
+                            <span data-editable="booking-submit-btn">બુકિંગ કન્ફર્મ કરો અને સ્લિપ મેળવો (Generate Booking Slip)</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-neutral-950 text-cream-100 pt-14 pb-8 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold-500/25">
+                <!-- Col 1: Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="brand-logo-slot w-13 h-13 w-12 h-12 rounded-full bg-black border-2 border-gold-400 flex items-center justify-center overflow-hidden shrink-0">
+                            <!-- Rendered via JS -->
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-bold gold-text tracking-wide">MARUTI EVENTS</h3>
+                            <p class="text-[11px] text-gold-300/85 tracking-wider uppercase">We Plan Your Dream Event</p>
+                        </div>
+                    </div>
+                    <p data-editable="footer-about" class="text-sm text-cream-200/75 leading-relaxed">
+                        લગ્ન પ્રસંગ, સીમંત સંસ્કાર, કંકુ પગલાં, કંકોત્રી લેખન અને ભવ્ય સ્ટેજ ડેકોરેશન માટે કડી (Kadi) અને સમગ્ર ગુજરાતનું વિશ્વાસપાત્ર નામ.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Navigation -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold-300 mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-cream-200/80">
+                        <li><a href="#services" class="hover:text-gold-300 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>Event Services &amp; Packages</a></li>
+                        <li><a href="#gallery" class="hover:text-gold-300 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>Decoration Gallery</a></li>
+                        <li><a href="#booking" class="hover:text-gold-300 transition"><i class="fa-solid fa-angle-right text-gold-500 mr-2"></i>Online Event Booking</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Contact Info -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold-300 mb-4">Contact Us</h4>
+                    <div class="space-y-3 text-sm text-cream-200/85">
+                        <p class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-maroon-900 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0"><i class="fa-solid fa-user-tie"></i></span>
+                            <span id="footerOwnerDisplay" class="font-semibold">Dhvanik Patel</span>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-maroon-900 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0"><i class="fa-solid fa-phone"></i></span>
+                            <a id="footerPhoneLink" href="tel:+919723828206" class="hover:text-gold-300 font-semibold">+91 97238 28206</a>
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-maroon-900 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0"><i class="fa-solid fa-location-dot"></i></span>
+                            <span id="footerAddressDisplay">Kadi, Gujarat, India</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-200/60">
+                <p data-editable="footer-copyright">&copy; 2026 <strong>Maruti Events</strong> • Managed by <strong>Dhvanik Patel</strong>. All Rights Reserved.</p>
+                <!-- Discreet Owner Login Link -->
+                <button onclick="promptOwnerPin()" class="text-cream-200/45 hover:text-gold-300 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <span>Owner Login</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Secret Owner PIN Login Modal -->
+    <div id="pinLoginModal" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-neutral-950 border-2 border-gold-500 rounded-3xl max-w-sm w-full p-6 sm:p-7 text-center text-cream-50 shadow-2xl">
+            <div class="w-14 h-14 mx-auto rounded-full bg-maroon-900 border border-gold-400 flex items-center justify-center text-gold-400 text-xl mb-4">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold gold-text mb-1">Owner Control Login</h3>
+            <p class="text-xs text-cream-200/75 mb-5">ફક્ત <strong>Dhvanik Patel</strong> માટે — વેબસાઇટ એડિટ કરવા માટે તમારો 4-અંકનો PIN નાખો.</p>
+
+            <form id="pinLoginForm" class="space-y-4">
+                <input type="password" id="ownerPinInput" maxlength="8" inputmode="numeric" required placeholder="Enter Owner PIN"
+                    class="w-full text-center tracking-[0.4em] text-xl font-bold py-3 px-4 rounded-xl bg-black border border-gold-500/50 text-gold-300 focus:border-gold-400 outline-none">
+                <p id="pinErrorMsg" class="hidden text-xs text-red-400 font-semibold">ખોટો PIN છે! ફરી પ્રયત્ન કરો.</p>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" onclick="closePinModal()" class="py-2.5 px-4 rounded-xl border border-white/20 text-cream-200 text-xs font-semibold hover:bg-white/10 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-gold py-2.5 px-4 rounded-xl text-xs font-bold shadow">
+                        Unlock Control
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Instant Customer Booking Slip Modal -->
+    <div id="bookingSlipModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 border-2 border-gold-500 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden my-auto">
+            <!-- Slip Header -->
+            <div class="bg-neutral-950 p-6 text-center text-cream-50 border-b-2 border-gold-500 relative">
+                <button onclick="closeSlipModal()" class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="brand-logo-slot w-16 h-16 mx-auto rounded-full bg-black border-2 border-gold-400 flex items-center justify-center overflow-hidden mb-3 shadow-lg">
+                    <!-- Rendered via JS -->
+                </div>
+                <h3 class="font-serif text-2xl font-bold gold-text tracking-wider">MARUTI EVENTS</h3>
+                <p class="text-[11px] text-gold-300 tracking-[0.16em] uppercase mt-0.5">WE PLAN YOUR DREAM EVENT • KADI</p>
+            </div>
+
+            <!-- Slip Details -->
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between bg-gold-200/60 border border-gold-500/40 px-4 py-2.5 rounded-xl">
+                    <span class="text-xs font-bold text-maroon-900 uppercase">Official Booking ID</span>
+                    <span id="slipBookingId" class="font-mono font-bold text-maroon-950 text-base">ME-2026-1001</span>
+                </div>
+
+                <div class="divide-y divide-maroon-900/10 text-sm">
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">ગ્રાહકનું નામ:</span>
+                        <span id="slipCustName" class="font-bold text-maroon-950 text-right">-</span>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">મોબાઇલ નંબર:</span>
+                        <span id="slipCustPhone" class="font-bold text-maroon-950 text-right">-</span>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">પ્રસંગ (Event):</span>
+                        <span id="slipEventType" class="font-bold text-maroon-800 text-right">-</span>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">તારીખ (Date):</span>
+                        <span id="slipEventDate" class="font-bold text-maroon-950 text-right">-</span>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">સ્થળ (Venue):</span>
+                        <span id="slipEventVenue" class="font-bold text-maroon-950 text-right">-</span>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">મહેમાનો / સમય:</span>
+                        <span id="slipEventGuests" class="font-bold text-maroon-950 text-right">-</span>
+                    </div>
+                    <div class="py-2.5 flex justify-between gap-4">
+                        <span class="text-maroon-800/70">બજેટ / ખાસ વિગત:</span>
+                        <span id="slipEventNotes" class="font-medium text-maroon-900 text-right max-w-[230px]">-</span>
+                    </div>
+                </div>
+
+                <div class="bg-cream-100 rounded-xl p-3 text-center text-xs text-maroon-900 border border-gold-500/30">
+                    તારીખ ફાઇનલ કરવા માટે નીચેના લીલા બટન પર ક્લિક કરીને બુકિંગ સ્લિપ સીધી <strong>Dhvanik Patel</strong> ને WhatsApp પર મોકલો.
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="no-print space-y-2.5 pt-1">
+                    <a id="whatsappBookingBtn" href="#" target="_blank" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Send Booking on WhatsApp</span>
+                    </a>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="copySlipToClipboard()" class="py-2.5 px-4 rounded-xl border border-maroon-800/25 bg-white hover:bg-cream-100 text-maroon-900 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Slip</span>
+                        </button>
+                        <button onclick="window.print()" class="py-2.5 px-4 rounded-xl border border-maroon-800/25 bg-white hover:bg-cream-100 text-maroon-900 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Download / Print</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Full Owner Control Dashboard Modal (PIN Protected) -->
+    <div id="ownerDashboardModal" class="fixed inset-0 z-[65] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cream-50 border-2 border-gold-500 rounded-3xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto">
+            <!-- Dashboard Header -->
+            <div class="bg-neutral-950 px-6 py-5 flex items-center justify-between text-cream-50 border-b border-gold-500/40">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-crown text-gold-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold gold-text">Maruti Events — Owner Control Panel</h3>
+                        <p class="text-xs text-cream-200/75">બુકિંગ્સ, ગેલેરી ફોટા, સર્વિસ, લોગો અને બધી વિગતો અહીંથી મેનેજ કરો</p>
+                    </div>
+                </div>
+                <button onclick="closeOwnerDashboard()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex border-b border-gold-500/30 bg-cream-100 overflow-x-auto text-xs sm:text-sm font-bold">
+                <button onclick="switchDashboardTab('bookings')" id="dash-tab-bookings" class="dash-tab px-4 py-3.5 text-maroon-900 border-b-2 border-maroon-800 whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-check text-gold-600"></i> Bookings (<span id="dashBookingBadge">0</span>)
+                </button>
+                <button onclick="switchDashboardTab('gallery')" id="dash-tab-gallery" class="dash-tab px-4 py-3.5 text-maroon-800/70 hover:text-maroon-900 whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-images text-gold-600"></i> Add / Manage Photos
+                </button>
+                <button onclick="switchDashboardTab('services')" id="dash-tab-services" class="dash-tab px-4 py-3.5 text-maroon-800/70 hover:text-maroon-900 whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-gold-600"></i> Manage Services &amp; Prices
+                </button>
+                <button onclick="switchDashboardTab('settings')" id="dash-tab-settings" class="dash-tab px-4 py-3.5 text-maroon-800/70 hover:text-maroon-900 whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-gold-600"></i> Logo, Contact &amp; PIN
+                </button>
+            </div>
+
+            <!-- Dashboard Body -->
+            <div class="p-6 max-h-[72vh] overflow-y-auto space-y-6">
+
+                <!-- Tab A: Customer Bookings List -->
+                <div id="dash-panel-bookings" class="dash-panel space-y-3">
+                    <div id="dashBookingsContainer" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Tab B: Add / Manage Gallery Photos -->
+                <div id="dash-panel-gallery" class="dash-panel hidden space-y-5">
+                    <div class="bg-white p-5 rounded-2xl border border-gold-500/35 space-y-4">
+                        <h4 class="font-bold text-maroon-900 text-sm">નવો ડેકોરેશન ફોટો ઉમેરો (Upload from Phone/PC or Paste Link)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="addPhotoCaption" placeholder="ફોટાનું નામ (દા.ત. લગ્ન મંડપ ડેકોરેશન)" class="px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                            <input type="text" id="addPhotoCategory" placeholder="કેટેગરી (દા.ત. Wedding / Seemant)" class="px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-maroon-800 mb-1">ફોન/PC માંથી ફોટો પસંદ કરો:</label>
+                                <input type="file" id="addPhotoFileInput" accept="image/*" class="w-full px-3 py-2 rounded-xl border border-maroon-900/20 text-xs bg-cream-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-maroon-800 mb-1">અથવા Image URL પેસ્ટ કરો (Optional):</label>
+                                <input type="url" id="addPhotoUrlInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-maroon-900/20 text-xs">
+                            </div>
+                        </div>
+                        <button onclick="handleAddGalleryPhoto()" class="btn-maroon px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> ગેલેરીમાં ફોટો ઉમેરો (Add Photo)
+                        </button>
+                    </div>
+
+                    <div id="dashGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Tab C: Manage Services & Prices -->
+                <div id="dash-panel-services" class="dash-panel hidden space-y-5">
+                    <div class="bg-white p-5 rounded-2xl border border-gold-500/35 space-y-3">
+                        <h4 class="font-bold text-maroon-900 text-sm">નવી ઇવેન્ટ સર્વિસ / પેકેજ ઉમેરો</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="addSrvTitle" placeholder="સર્વિસ નામ (દા.ત. Ring Ceremony)" class="px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                            <input type="text" id="addSrvGujarati" placeholder="ગુજરાતી નામ (દા.ત. સગાઈ પ્રસંગ)" class="px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                            <input type="text" id="addSrvPrice" placeholder="કિંમત (દા.ત. ₹15,000 થી)" class="px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                        </div>
+                        <input type="text" id="addSrvDesc" placeholder="સર્વિસની વિગત (દા.ત. Floral Backdrop, Entry Gate & Stage Lighting)" class="w-full px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                        <button onclick="handleAddService()" class="btn-maroon px-5 py-2.5 rounded-xl text-xs font-bold shadow">
+                            <i class="fa-solid fa-plus mr-1.5"></i> સર્વિસ ઉમેરો (Add Service)
+                        </button>
+                    </div>
+
+                    <div id="dashServicesList" class="space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Tab D: Logo, Business Info & PIN Settings -->
+                <div id="dash-panel-settings" class="dash-panel hidden space-y-5">
+                    <!-- Logo Upload Box -->
+                    <div class="bg-white p-5 rounded-2xl border border-gold-500/35 flex flex-col sm:flex-row items-center gap-5">
+                        <div class="brand-logo-slot w-24 h-24 rounded-full bg-black border-2 border-gold-400 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
+                            <!-- Rendered via JS -->
+                        </div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <h4 class="font-bold text-maroon-900 text-sm">Maruti Events લોગો બદલો (Upload Custom Logo)</h4>
+                            <p class="text-xs text-maroon-800/75 mt-1 mb-3">તમારો ઓફિશિયલ લોગો અપલોડ કરો અથવા ડિફોલ્ટ બ્લેક-ગોલ્ડ MARUTI EVENTS લોગો રાખો.</p>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                                <label class="btn-maroon px-4 py-2 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>Upload Logo Image</span>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)">
+                                </label>
+                                <button onclick="resetToOfficialLogo()" class="px-4 py-2 rounded-xl border border-maroon-800/25 bg-cream-100 hover:bg-cream-200 text-maroon-900 text-xs font-semibold">
+                                    Restore Official Black-Gold Logo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Details & PIN Form -->
+                    <div class="bg-white p-5 rounded-2xl border border-gold-500/35 space-y-4">
+                        <h4 class="font-bold text-maroon-900 text-sm">બિઝનેસ વિગતો અને Owner PIN બદલો</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-maroon-900 mb-1">Owner Name (માલિકનું નામ)</label>
+                                <input type="text" id="cfgOwnerName" class="w-full px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-maroon-900 mb-1">Contact &amp; WhatsApp Number</label>
+                                <input type="text" id="cfgPhone" class="w-full px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-maroon-900 mb-1">City / Location</label>
+                                <input type="text" id="cfgCity" class="w-full px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-maroon-900 mb-1">Owner Security PIN (પાસવર્ડ)</label>
+                                <input type="text" id="cfgPin" maxlength="8" class="w-full px-3.5 py-2.5 rounded-xl border border-maroon-900/20 text-sm font-mono font-bold">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <button onclick="saveOwnerConfig()" class="btn-gold px-6 py-2.5 rounded-xl text-sm font-bold shadow">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Settings
+                            </button>
+                            <button onclick="resetAllEditableTexts()" class="px-4 py-2.5 rounded-xl border border-red-300 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Reset All Edited Text to Default
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // High-Precision Vector SVG of Official Black & Gold 'MARUTI EVENTS — WE PLAN YOUR DREAM EVENT' Emblem
+        const OFFICIAL_MARUTI_LOGO_SVG = `
+            <svg class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="meGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FAF0CA"/>
+                        <stop offset="35%" stop-color="#F3D06B"/>
+                        <stop offset="70%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#9E7614"/>
+                    </linearGradient>
+                    <radialGradient id="meShine" cx="78%" cy="22%" r="25%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                        <stop offset="40%" stop-color="#F3D06B" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <!-- Solid Black Circular Background -->
+                <circle cx="100" cy="100" r="98" fill="#070707"/>
+                <!-- Outer Gold Ring & Shine -->
+                <circle cx="100" cy="100" r="92" stroke="url(#meGoldGrad)" stroke-width="2.6"/>
+                <circle cx="155" cy="45" r="18" fill="url(#meShine)"/>
+                <!-- Top Crown Flourish -->
+                <path d="M100 18C97 24 94 27 94 30C94 32.5 96.8 34 100 34C103.2 34 106 32.5 106 30C106 27 103 24 100 18Z" fill="url(#meGoldGrad)"/>
+                <path d="M89 31C85 27 81 26 79 28C81 31 85 33 89 33" stroke="url(#meGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M111 31C115 27 119 26 121 28C119 31 115 33 111 33" stroke="url(#meGoldGrad)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="100" cy="38" r="2.2" fill="url(#meGoldGrad)"/>
+                <!-- Inner Arch Around M -->
+                <path d="M72 34C56 46 54 74 68 92C78 104 122 104 132 92C146 74 144 46 128 34" stroke="url(#meGoldGrad)" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Bold Royal Gold M Monogram -->
+                <text x="100" y="88" text-anchor="middle" fill="url(#meGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="62">M</text>
+                <!-- Left & Right Botanical Leaf Swirls -->
+                <path d="M62 88C46 80 30 82 26 94C23 103 32 110 40 105C44 102 42 96 37 97" stroke="url(#meGoldGrad)" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M56 80C48 72 40 69 34 71C37 76 44 80 52 81" fill="url(#meGoldGrad)"/>
+                <path d="M138 88C154 80 170 82 174 94C177 103 168 110 160 105C156 102 158 96 163 97" stroke="url(#meGoldGrad)" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M144 80C152 72 160 69 166 71C163 76 156 80 148 81" fill="url(#meGoldGrad)"/>
+                <!-- MARUTI Title -->
+                <text x="100" y="132" text-anchor="middle" fill="url(#meGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="27" letter-spacing="2.5">MARUTI</text>
+                <!-- EVENTS Subtitle with Side Lines -->
+                <line x1="30" y1="147" x2="60" y2="147" stroke="url(#meGoldGrad)" stroke-width="1.5"/>
+                <circle cx="28" cy="147" r="2" fill="url(#meGoldGrad)"/>
+                <text x="100" y="151" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="11.5" letter-spacing="4">EVENTS</text>
+                <line x1="140" y1="147" x2="170" y2="147" stroke="url(#meGoldGrad)" stroke-width="1.5"/>
+                <circle cx="172" cy="147" r="2" fill="url(#meGoldGrad)"/>
+                <!-- Bottom Ornamental Divider -->
+                <path d="M74 162C82 158 90 164 96 161" stroke="url(#meGoldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                <polygon points="100,158 103,161 100,164 97,161" fill="url(#meGoldGrad)"/>
+                <path d="M126 162C118 158 110 164 104 161" stroke="url(#meGoldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Tagline -->
+                <text x="100" y="176" text-anchor="middle" fill="url(#meGoldGrad)" font-family="Inter, sans-serif" font-weight="600" font-size="6.8" letter-spacing="1.2">• WE PLAN YOUR DREAM EVENT •</text>
+            </svg>
+        `;
+
+        // Default Event Management & Decoration Services
+        const DEFAULT_SERVICES = [
+            {
+                id: 'srv-1',
+                title: 'Wedding Mandap & Stage Decoration',
+                gujarati: 'લગ્ન મંડપ અને ભવ્ય સ્ટેજ ડેકોરેશન',
+                price: 'Custom Package',
+                icon: 'fa-gopuram',
+                desc: 'રોયલ ફ્લોરલ મંડપ, રિસેપ્શન સ્ટેજ, એન્ટ્રી ગેટ અને લાઇટિંગનું સંપૂર્ણ આયોજન.'
+            },
+            {
+                id: 'srv-2',
+                title: 'Seemant Sanskar (Baby Shower) Decor',
+                gujarati: 'સીમંત સંસ્કાર સ્ટેજ અને ઝૂલો',
+                price: 'Custom Package',
+                icon: 'fa-spa',
+                desc: 'બાળ ગોપાલ થીમ, ફૂલોનો ઝૂલો, કસ્ટમ બેકડ્રોપ અને બલૂન આર્ચ ડેકોરેશન.'
+            },
+            {
+                id: 'srv-3',
+                title: 'Kanku Pagla Welcome Setup',
+                gujarati: 'કંકુ પગલાં વેલકમ ડેકોરેશન',
+                price: 'Custom Package',
+                icon: 'fa-shoe-prints',
+                desc: 'નવવધૂના ગૃહપ્રવેશ માટે કળશ, ફૂલોની પાંખડીઓ અને વેલકમ બોર્ડ ડેકોરેશન.'
+            },
+            {
+                id: 'srv-4',
+                title: 'Kankotri Lekhan Ceremony Decor',
+                gujarati: 'કંકોત્રી લેખન પ્રસંગ આયોજન',
+                price: 'Custom Package',
+                icon: 'fa-scroll',
+                desc: 'પરંપરાગત ગણેશ સ્થાપના બેકડ્રોપ, વેલકમ સ્ટેન્ડ અને બેઠક વ્યવસ્થા.'
+            },
+            {
+                id: 'srv-5',
+                title: 'Haldi & Mehndi Floral Theme',
+                gujarati: 'હલ્દી અને મહેંદી સેરેમની ડેકોર',
+                price: 'Custom Package',
+                icon: 'fa-sun',
+                desc: 'પીળા અને લીલા ગલગોટાના ફૂલો, ઉરલી, છત્રી અને ફોટોબૂથ ડેકોરેશન.'
+            },
+            {
+                id: 'srv-6',
+                title: 'Reception & Birthday Luxury Stage',
+                gujarati: 'રિસેપ્શન અને જન્મદિવસ સેલિબ્રેશન',
+                price: 'Custom Package',
+                icon: 'fa-champagne-glasses',
+                desc: 'રિંગ સેરેમની બેકડ્રોપ, LED લાઇટિંગ, થીમ બલૂન અને એન્ટ્રી ડેકોરેશન.'
+            }
+        ];
+
+        // Default Gallery Portfolio Items
+        const DEFAULT_GALLERY = [
+            {
+                id: 'gal-1',
+                title: 'સીમંત સંસ્કાર 3-પેનલ સ્ટેજ ડેકોરેશન',
+                category: 'Seemant Sanskar',
+                image: 'https://placehold.co/800x600/3D0712/F3D06B?text=Seemant+Sanskar+Stage+Decor'
+            },
+            {
+                id: 'gal-2',
+                title: 'રોયલ વેડિંગ મંડપ અને ફ્લોરલ સ્ટેજ',
+                category: 'Wedding Mandap',
+                image: 'https://placehold.co/800x600/5B0E1D/FAF0CA?text=Wedding+Mandap+%26+Stage+Decor'
+            },
+            {
+                id: 'gal-3',
+                title: 'કંકુ પગલાં અને કંકોત્રી લેખન વેલકમ',
+                category: 'Traditional Ceremony',
+                image: 'https://placehold.co/800x600/24040A/D4AF37?text=Kanku+Pagla+%26+Kankotri+Lekhan'
+            }
+        ];
+
+        // Default Owner Configuration (Kadi, Gujarat • Dhvanik Patel • 9723828206 • PIN 8206)
+        const DEFAULT_CONFIG = {
+            ownerName: 'Dhvanik Patel',
+            phone: '9723828206',
+            city: 'Kadi, Gujarat',
+            pin: '8206'
+        };
+
+        // Load Saved Data from localStorage
+        let services = JSON.parse(localStorage.getItem('me_kadi_services')) || DEFAULT_SERVICES;
+        let gallery = JSON.parse(localStorage.getItem('me_kadi_gallery')) || DEFAULT_GALLERY;
+        let ownerConfig = JSON.parse(localStorage.getItem('me_kadi_config')) || DEFAULT_CONFIG;
+        let customLogoData = localStorage.getItem('me_kadi_logo') || null;
+        let bookingsList = JSON.parse(localStorage.getItem('me_kadi_bookings')) || [];
+        let savedEditableTexts = JSON.parse(localStorage.getItem('me_kadi_texts')) || {};
+
+        let isOwnerUnlocked = false;
+        let isInlineEditingOn = false;
+        let logoTapCounter = 0;
+        let logoTapResetTimer = null;
+        let latestWhatsAppText = '';
+
+        // Toast Helper
+        function showToast(message) {
+            const box = document.getElementById('toastNotification');
+            const label = document.getElementById('toastText');
+            label.textContent = message;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.remove('translate-y-4', 'opacity-0'), 10);
+            setTimeout(() => {
+                box.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => box.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        // Render Official or Custom Logo Across All Slots
+        function renderBrandLogos() {
+            document.querySelectorAll('.brand-logo-slot').forEach(slot => {
+                if (customLogoData) {
+                    slot.innerHTML = `<img src="${customLogoData}" alt="Maruti Events Logo" class="w-full h-full object-cover">`;
+                } else {
+                    slot.innerHTML = OFFICIAL_MARUTI_LOGO_SVG;
+                }
+            });
+        }
+
+        // Apply Saved Inline Edited Texts
+        function applySavedInlineTexts() {
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                const key = el.getAttribute('data-editable');
+                if (savedEditableTexts[key] !== undefined) {
+                    el.innerHTML = savedEditableTexts[key];
+                }
+            });
+        }
+
+        // Apply Owner Contact & City Info
+        function applyOwnerConfigToUI() {
+            const rawDigits = ownerConfig.phone.replace(/\D/g, '').slice(-10);
+            const prettyPhone = rawDigits.length === 10
+                ? `+91 ${rawDigits.slice(0, 5)} ${rawDigits.slice(5)}`
+                : ownerConfig.phone;
+
+            document.getElementById('headerPhoneDisplay').textContent = prettyPhone;
+            document.getElementById('headerCallLink').href = `tel:+91${rawDigits}`;
+            document.getElementById('heroPhoneDisplay').textContent = prettyPhone;
+            document.getElementById('heroCallLink').href = `tel:+91${rawDigits}`;
+            document.getElementById('heroWhatsappDisplay').textContent = prettyPhone;
+            document.getElementById('footerPhoneLink').textContent = prettyPhone;
+            document.getElementById('footerPhoneLink').href = `tel:+91${rawDigits}`;
+
+            document.getElementById('heroOwnerDisplay').textContent = ownerConfig.ownerName;
+            document.getElementById('footerOwnerDisplay').textContent = ownerConfig.ownerName;
+            document.getElementById('heroCityDisplay').textContent = ownerConfig.city;
+            document.getElementById('footerAddressDisplay').textContent = `${ownerConfig.city}, India`;
+
+            // Populate Settings Inputs
+            document.getElementById('cfgOwnerName').value = ownerConfig.ownerName;
+            document.getElementById('cfgPhone').value = rawDigits;
+            document.getElementById('cfgCity').value = ownerConfig.city;
+            document.getElementById('cfgPin').value = ownerConfig.pin;
+        }
+
+        // Render Services Grid, Booking Select & Owner Manage List
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            const select = document.getElementById('eventType');
+            const dashList = document.getElementById('dashServicesList');
+
+            grid.innerHTML = '';
+            select.innerHTML = '';
+            dashList.innerHTML = '';
+
+            services.forEach((srv, idx) => {
+                // Public Service Card
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 sm:p-7 border border-gold-500/35 shadow-md hover:shadow-xl hover:border-gold-500 transition flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-neutral-950 border border-gold-400/60 text-gold-400 flex items-center justify-center text-xl shadow group-hover:scale-110 transition">
+                                <i class="fa-solid ${srv.icon || 'fa-sparkles'}"></i>
+                            </div>
+                            <span data-editable="srv-price-${srv.id}" class="px-3 py-1 rounded-full bg-gold-200/70 text-maroon-950 text-xs font-bold">
+                                ${srv.price}
+                            </span>
+                        </div>
+                        <h3 data-editable="srv-title-${srv.id}" class="font-serif text-xl font-bold text-maroon-950 mb-1">${srv.title}</h3>
+                        <p data-editable="srv-guj-${srv.id}" class="text-xs font-bold text-gold-600 mb-3">${srv.gujarati || ''}</p>
+                        <p data-editable="srv-desc-${srv.id}" class="text-sm text-maroon-800/80 leading-relaxed mb-6">${srv.desc}</p>
+                    </div>
+                    <button type="button" onclick="selectServiceToBook('${srv.title.replace(/'/g, "\\'")}')"
+                        class="w-full py-3 px-4 rounded-xl border-2 border-maroon-800 text-maroon-900 font-bold text-sm hover:bg-maroon-800 hover:text-cream-50 transition flex items-center justify-center gap-2">
+                        <span>આ પ્રસંગ બુક કરો (Book Now)</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                `;
+                grid.appendChild(card);
+
+                // Dropdown Option
+                const opt = document.createElement('option');
+                opt.value = srv.title;
+                opt.textContent = `${srv.title} (${srv.gujarati || 'Event'})`;
+                select.appendChild(opt);
+
+                // Owner Dashboard Service Item (Editable Price/Desc + Delete)
+                const item = document.createElement('div');
+                item.className = 'bg-white p-4 rounded-2xl border border-maroon-900/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                item.innerHTML = `
+                    <div class="flex-1 space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" value="${srv.title}" onchange="updateServiceField(${idx}, 'title', this.value)"
+                                class="font-bold text-sm text-maroon-950 border-b border-dashed border-gold-500 focus:outline-none bg-transparent">
+                            <input type="text" value="${srv.price}" onchange="updateServiceField(${idx}, 'price', this.value)"
+                                class="text-xs font-bold text-gold-600 bg-gold-200/40 px-2.5 py-1 rounded-lg border border-gold-500/30 w-36">
+                        </div>
+                        <input type="text" value="${srv.desc}" onchange="updateServiceField(${idx}, 'desc', this.value)"
+                            class="w-full text-xs text-maroon-800/80 border-b border-dashed border-maroon-900/20 focus:outline-none bg-transparent">
+                    </div>
+                    <button type="button" onclick="deleteServiceItem(${idx})" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold self-end sm:self-center shrink-0">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Delete
+                    </button>
+                `;
+                dashList.appendChild(item);
+            });
+
+            applySavedInlineTexts();
+            if (isInlineEditingOn) enableContentEditableOnAll();
+        }
+
+        function selectServiceToBook(serviceTitle) {
+            const select = document.getElementById('eventType');
+            select.value = serviceTitle;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            showToast(`"${serviceTitle}" બુકિંગ ફોર્મમાં સિલેક્ટ થઈ ગયું છે!`);
+        }
+
+        // Render Gallery Grid & Owner Gallery List
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            const dashGrid = document.getElementById('dashGalleryGrid');
+            grid.innerHTML = '';
+            dashGrid.innerHTML = '';
+
+            gallery.forEach((item, idx) => {
+                // Public Card
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-3xl overflow-hidden border-2 border-gold-500/35 shadow-md bg-neutral-950 aspect-[4/3]';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}"
+                        onerror="this.src='https://placehold.co/800x600/3D0712/F3D06B?text=Maruti+Events+Kadi'"
+                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent flex flex-col justify-end p-5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gold-300 mb-1">${item.category || 'Maruti Events'}</span>
+                        <h3 class="font-serif text-lg font-bold text-white">${item.title}</h3>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                // Owner Dashboard Thumbnail
+                const thumb = document.createElement('div');
+                thumb.className = 'relative rounded-2xl overflow-hidden border border-maroon-900/20 aspect-square bg-neutral-900 shadow-sm';
+                thumb.innerHTML = `
+                    <img src="${item.image}" class="w-full h-full object-cover">
+                    <button type="button" onclick="deleteGalleryItem(${idx})" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                    <div class="absolute bottom-0 inset-x-0 bg-black/75 text-white text-[11px] p-2 truncate">${item.title}</div>
+                `;
+                dashGrid.appendChild(thumb);
+            });
+        }
+
+        // Secret Owner Login Triggers (Triple-Click Logo OR Footer Link)
+        function handleLogoSecretTap() {
+            if (isOwnerUnlocked) {
+                openOwnerDashboard('bookings');
+                return;
+            }
+            logoTapCounter++;
+            clearTimeout(logoTapResetTimer);
+            if (logoTapCounter >= 3) {
+                logoTapCounter = 0;
+                promptOwnerPin();
+            } else {
+                logoTapResetTimer = setTimeout(() => { logoTapCounter = 0; }, 1200);
+            }
+        }
+
+        function promptOwnerPin() {
+            if (isOwnerUnlocked) {
+                openOwnerDashboard('bookings');
+                return;
+            }
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+            document.getElementById('ownerPinInput').value = '';
+            document.getElementById('pinLoginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('ownerPinInput').focus(), 100);
+        }
+
+        function closePinModal() {
+            document.getElementById('pinLoginModal').classList.add('hidden');
+        }
+
+        document.getElementById('pinLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entered = document.getElementById('ownerPinInput').value.trim();
+            if (entered === ownerConfig.pin) {
+                isOwnerUnlocked = true;
+                closePinModal();
+                document.getElementById('ownerLiveToolbar').classList.remove('hidden');
+                showToast('Welcome Dhvanik Patel! Owner Control Mode Unlocked.');
+            } else {
+                document.getElementById('pinErrorMsg').classList.remove('hidden');
+            }
+        });
+
+        function logoutOwnerMode() {
+            if (isInlineEditingOn) {
+                toggleInlineTextEditing();
+            }
+            isOwnerUnlocked = false;
+            document.getElementById('ownerLiveToolbar').classList.add('hidden');
+            closeOwnerDashboard();
+            showToast('Owner Mode Locked. Public View Active.');
+        }
+
+        // Live Inline Text Editing (Edit Any Text via Keyboard)
+        function enableContentEditableOnAll() {
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                el.setAttribute('contenteditable', 'true');
+            });
+        }
+
+        function disableContentEditableOnAll() {
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                el.removeAttribute('contenteditable');
+            });
+        }
+
+        function toggleInlineTextEditing() {
+            if (!isOwnerUnlocked) return;
+            isInlineEditingOn = !isInlineEditingOn;
+            const btnLabel = document.getElementById('toggleInlineEditLabel');
+            const saveBtn = document.getElementById('saveInlineTextBtn');
+            const statusBadge = document.getElementById('editModeStatusBadge');
+
+            if (isInlineEditingOn) {
+                document.body.classList.add('live-edit-active');
+                enableContentEditableOnAll();
+                btnLabel.textContent = 'Stop Typing Edit';
+                saveBtn.classList.remove('hidden');
+                statusBadge.textContent = 'કોઈપણ લખાણ પર ક્લિક કરીને સીધું ટાઇપ કરો!';
+                showToast('Live Typing Edit ON! કોઈપણ લખાણ પર ક્લિક કરીને બદલો.');
+            } else {
+                document.body.classList.remove('live-edit-active');
+                disableContentEditableOnAll();
+                btnLabel.textContent = 'Edit Any Text (Live Typing)';
+                saveBtn.classList.add('hidden');
+                statusBadge.textContent = 'બધું કંટ્રોલ અહીંથી કરો';
+            }
+        }
+
+        function saveAllEditableTexts() {
+            document.querySelectorAll('[data-editable]').forEach(el => {
+                const key = el.getAttribute('data-editable');
+                savedEditableTexts[key] = el.innerHTML;
+            });
+            localStorage.setItem('me_kadi_texts', JSON.stringify(savedEditableTexts));
+            showToast('તમારા બધા લખાણ (Changes) કાયમી સેવ થઈ ગયા છે!');
+            if (isInlineEditingOn) toggleInlineTextEditing();
+        }
+
+        function resetAllEditableTexts() {
+            savedEditableTexts = {};
+            localStorage.removeItem('me_kadi_texts');
+            showToast('Default text restored! Reloading...');
+            setTimeout(() => location.reload(), 800);
+        }
+
+        // Owner Dashboard Modal Controls
+        function openOwnerDashboard(tab = 'bookings') {
+            if (!isOwnerUnlocked) {
+                promptOwnerPin();
+                return;
+            }
+            document.getElementById('ownerDashboardModal').classList.remove('hidden');
+            switchDashboardTab(tab);
+        }
+
+        function closeOwnerDashboard() {
+            document.getElementById('ownerDashboardModal').classList.add('hidden');
+        }
+
+        function switchDashboardTab(tabName) {
+            document.querySelectorAll('.dash-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.dash-tab').forEach(t => {
+                t.classList.remove('border-b-2', 'border-maroon-800', 'text-maroon-900');
+                t.classList.add('text-maroon-800/70');
+            });
+            document.getElementById(`dash-panel-${tabName}`).classList.remove('hidden');
+            const active = document.getElementById(`dash-tab-${tabName}`);
+            active.classList.add('border-b-2', 'border-maroon-800', 'text-maroon-900');
+            active.classList.remove('text-maroon-800/70');
+        }
+
+        // Owner Gallery Actions
+        function handleAddGalleryPhoto() {
+            const title = document.getElementById('addPhotoCaption').value.trim() || 'Maruti Events Decoration';
+            const category = document.getElementById('addPhotoCategory').value.trim() || 'Event Decor';
+            const fileInput = document.getElementById('addPhotoFileInput');
+            const urlInput = document.getElementById('addPhotoUrlInput').value.trim();
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveNewGalleryEntry(title, category, e.target.result);
+                    fileInput.value = '';
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (urlInput) {
+                saveNewGalleryEntry(title, category, urlInput);
+                document.getElementById('addPhotoUrlInput').value = '';
+            } else {
+                showToast('કૃપા કરીને ફોટો પસંદ કરો અથવા URL લખો.');
+            }
+        }
+
+        function saveNewGalleryEntry(title, category, imageSrc) {
+            gallery.unshift({ id: 'gal-' + Date.now(), title, category, image: imageSrc });
+            try {
+                localStorage.setItem('me_kadi_gallery', JSON.stringify(gallery));
+                document.getElementById('addPhotoCaption').value = '';
+                document.getElementById('addPhotoCategory').value = '';
+                renderGallery();
+                showToast('નવો ફોટો ગેલેરીમાં ઉમેરાઈ ગયો છે!');
+            } catch (err) {
+                gallery.shift();
+                showToast('ફોટો ફાઇલ ખૂબ મોટી છે, નાની સાઇઝનો ફોટો પસંદ કરો.');
+            }
+        }
+
+        function deleteGalleryItem(index) {
+            gallery.splice(index, 1);
+            localStorage.setItem('me_kadi_gallery', JSON.stringify(gallery));
+            renderGallery();
+            showToast('ફોટો દૂર કરવામાં આવ્યો છે.');
+        }
+
+        // Owner Services Actions
+        function handleAddService() {
+            const title = document.getElementById('addSrvTitle').value.trim();
+            const gujarati = document.getElementById('addSrvGujarati').value.trim() || 'Special Event Package';
+            const price = document.getElementById('addSrvPrice').value.trim() || 'Custom Package';
+            const desc = document.getElementById('addSrvDesc').value.trim() || 'Complete event decoration and management.';
+
+            if (!title) {
+                showToast('સર્વિસનું નામ લખવું જરૂરી છે.');
+                return;
+            }
+            services.push({
+                id: 'srv-' + Date.now(),
+                title,
+                gujarati,
+                price,
+                icon: 'fa-sparkles',
+                desc
+            });
+            localStorage.setItem('me_kadi_services', JSON.stringify(services));
+            document.getElementById('addSrvTitle').value = '';
+            document.getElementById('addSrvGujarati').value = '';
+            document.getElementById('addSrvPrice').value = '';
+            document.getElementById('addSrvDesc').value = '';
+            renderServices();
+            showToast('નવી સર્વિસ ઉમેરાઈ ગઈ છે!');
+        }
+
+        function updateServiceField(index, field, value) {
+            services[index][field] = value;
+            localStorage.setItem('me_kadi_services', JSON.stringify(services));
+            renderServices();
+            showToast('સર્વિસ અપડેટ થઈ ગઈ છે!');
+        }
+
+        function deleteServiceItem(index) {
+            if (services.length <= 1) {
+                showToast('ઓછામાં ઓછી ૧ સર્વિસ રાખવી જરૂરી છે.');
+                return;
+            }
+            services.splice(index, 1);
+            localStorage.setItem('me_kadi_services', JSON.stringify(services));
+            renderServices();
+            showToast('સર્વિસ દૂર કરવામાં આવી છે.');
+        }
+
+        // Owner Logo & Settings Actions
+        function handleCustomLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                customLogoData = e.target.result;
+                try {
+                    localStorage.setItem('me_kadi_logo', customLogoData);
+                    renderBrandLogos();
+                    showToast('કસ્ટમ લોગો અપડેટ થઈ ગયો છે!');
+                } catch (err) {
+                    showToast('લોગો ફાઇલ ખૂબ મોટી છે, નાની સાઇઝ પસંદ કરો.');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetToOfficialLogo() {
+            customLogoData = null;
+            localStorage.removeItem('me_kadi_logo');
+            renderBrandLogos();
+            showToast('Official Black & Gold Maruti Events Logo Restored!');
+        }
+
+        function saveOwnerConfig() {
+            ownerConfig.ownerName = document.getElementById('cfgOwnerName').value.trim() || 'Dhvanik Patel';
+            ownerConfig.phone = document.getElementById('cfgPhone').value.replace(/\D/g, '') || '9723828206';
+            ownerConfig.city = document.getElementById('cfgCity').value.trim() || 'Kadi, Gujarat';
+            const newPin = document.getElementById('cfgPin').value.trim();
+            if (newPin.length >= 4) {
+                ownerConfig.pin = newPin;
+            }
+            localStorage.setItem('me_kadi_config', JSON.stringify(ownerConfig));
+            applyOwnerConfigToUI();
+            showToast('બિઝનેસ સેટિંગ્સ અને PIN સેવ થઈ ગયા છે!');
+        }
+
+        // Customer Booking Form Submission
+        document.getElementById('customerBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const eventType = document.getElementById('eventType').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const venue = document.getElementById('eventVenue').value.trim() || 'Kadi, Gujarat';
+            const guests = document.getElementById('eventGuests').value.trim() || 'Not specified';
+            const notes = document.getElementById('eventNotes').value.trim() || 'Standard Royal Decoration';
+
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const bookingId = `ME-2026-${randomDigits}`;
+
+            const newBooking = {
+                id: bookingId,
+                name,
+                phone,
+                eventType,
+                eventDate,
+                venue,
+                guests,
+                notes,
+                status: 'New Inquiry',
+                createdAt: new Date().toLocaleDateString('en-IN')
+            };
+
+            bookingsList.unshift(newBooking);
+            localStorage.setItem('me_kadi_bookings', JSON.stringify(bookingsList));
+            renderBookingsDashboard();
+
+            // Fill Slip Modal
+            document.getElementById('slipBookingId').textContent = bookingId;
+            document.getElementById('slipCustName').textContent = name;
+            document.getElementById('slipCustPhone').textContent = phone;
+            document.getElementById('slipEventType').textContent = eventType;
+            document.getElementById('slipEventDate').textContent = eventDate;
+            document.getElementById('slipEventVenue').textContent = venue;
+            document.getElementById('slipEventGuests').textContent = guests;
+            document.getElementById('slipEventNotes').textContent = notes;
+
+            const ownerDigits = '91' + ownerConfig.phone.replace(/\D/g, '').slice(-10);
+            latestWhatsAppText =
+                `*MARUTI EVENTS - NEW EVENT BOOKING*%0A` +
+                `----------------------------------%0A` +
+                `*Booking ID:* ${bookingId}%0A` +
+                `*Customer:* ${name}%0A` +
+                `*Phone:* ${phone}%0A` +
+                `*Event:* ${eventType}%0A` +
+                `*Date:* ${eventDate}%0A` +
+                `*Venue:* ${venue}%0A` +
+                `*Guests/Time:* ${guests}%0A` +
+                `*Budget/Notes:* ${notes}%0A` +
+                `----------------------------------%0A` +
+                `Please confirm date availability.`;
+
+            document.getElementById('whatsappBookingBtn').href = `https://wa.me/${ownerDigits}?text=${latestWhatsAppText}`;
+            document.getElementById('bookingSlipModal').classList.remove('hidden');
+        });
+
+        function closeSlipModal() {
+            document.getElementById('bookingSlipModal').classList.add('hidden');
+        }
+
+        function copySlipToClipboard() {
+            const readable = decodeURIComponent(latestWhatsAppText.replace(/%0A/g, '\n'));
+            const ta = document.createElement('textarea');
+            ta.value = readable;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('બુકિંગ સ્લિપની વિગતો કોપી થઈ ગઈ છે!');
+        }
+
+        // Render Bookings in Owner Dashboard
+        function renderBookingsDashboard() {
+            const container = document.getElementById('dashBookingsContainer');
+            document.getElementById('dashBookingBadge').textContent = bookingsList.length;
+
+            if (bookingsList.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-sm text-maroon-800/60">હજુ સુધી કોઈ કસ્ટમર બુકિંગ આવ્યું નથી.</div>`;
+                return;
+            }
+
+            container.innerHTML = bookingsList.map((b, idx) => {
+                const custWa = '91' + b.phone.replace(/\D/g, '').slice(-10);
+                const replyMsg = encodeURIComponent(`Namaste ${b.name}, thank you for choosing Maruti Events (Kadi) for your ${b.eventType} on ${b.eventDate}. Your Booking ID is ${b.id}.`);
+                return `
+                    <div class="bg-white p-4 rounded-2xl border border-gold-500/35 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-neutral-950 text-gold-300 font-mono text-xs font-bold">${b.id}</span>
+                                <span class="font-bold text-maroon-950 text-sm">${b.name}</span>
+                                <span class="text-xs text-maroon-700 font-medium">(${b.phone})</span>
+                            </div>
+                            <p class="text-xs font-bold text-gold-600">${b.eventType} • Date: ${b.eventDate}</p>
+                            <p class="text-xs text-maroon-800/80">Venue: ${b.venue} | Guests: ${b.guests} | Notes: ${b.notes}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 self-end sm:self-center shrink-0">
+                            <a href="https://wa.me/${custWa}?text=${replyMsg}" target="_blank" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="tel:${b.phone}" class="px-3 py-1.5 rounded-xl bg-maroon-800 text-white text-xs font-bold">Call</a>
+                            <button type="button" onclick="deleteBookingRecord(${idx})" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteBookingRecord(idx) {
+            bookingsList.splice(idx, 1);
+            localStorage.setItem('me_kadi_bookings', JSON.stringify(bookingsList));
+            renderBookingsDashboard();
+            showToast('બુકિંગ રેકોર્ડ દૂર કર્યો.');
+        }
+
+        // Initialize Website on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('eventDate').setAttribute('min', today);
+
+            renderBrandLogos();
+            applyOwnerConfigToUI();
+            renderServices();
+            renderGallery();
+            renderBookingsDashboard();
+            applySavedInlineTexts();
+        });
+    </script>
+</body>
+</html>
